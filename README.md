@@ -8,16 +8,18 @@ E-AIGC 论文 AIGC 检测引擎使用的二分类判别模型 `zhv2` 完整权�
 | 任务 | 单标签二分类（BertForSequenceClassification / RobertaForSequenceClassification） |
 | 精度 | fp32 |
 | 上游 | `yuchuantian/AIGC_detector_zhv2`（Apache-2.0） |
-| 主仓 | [asnakemood/eaigc](https://gitee.com/asnakemood/eaigc) |
+| 主仓 | [Asnakemood/eaigc](https://github.com/Asnakemood/eaigc)（[Gitee 镜像](https://gitee.com/asnakemood/eaigc)） |
 
 ## 为什么拆成分片？
 
-Gitee 个人版限制：**单文件 50MB、单仓库 500MB**，且 Git LFS 只对付费企业开放。完整权重无法作为单个文件入库，因此按 40MiB 切片，附 `install.sh` 一键合并与校验。
+GitHub 单文件上限 **100MB**，Gitee 个人版限制 **单文件 50MB、单仓库 500MB**（且 Git LFS 只对付费企业开放）。完整权重无法作为单个文件入库，因此按 40MiB 切片，附 `install.sh` 一键合并与校验，GitHub 与 Gitee 双端内容一致。
 
 ## 安装
 
 ```bash
-git clone https://gitee.com/asnakemood/eaigc-model-zhv2.git
+git clone https://github.com/Asnakemood/eaigc-model-zhv2.git
+# 国内访问 GitHub 较慢时可换用镜像：
+# git clone https://gitee.com/asnakemood/eaigc-model-zhv2.git
 cd eaigc-model-zhv2
 ./install.sh /path/to/eaigc/engine/models
 ```
@@ -62,7 +64,7 @@ Core v1.4 默认加载的中文 A 轴分类器（`models/zhv2`）。引擎按 48
 
 ```text
 AIGC_detector_zhv2 (yuchuantian), Apache-2.0.
-Mirrored for E-AIGC: https://gitee.com/asnakemood/eaigc
+Mirrored for E-AIGC: https://github.com/Asnakemood/eaigc
 ```
 
 ## 局限
@@ -71,4 +73,4 @@ Mirrored for E-AIGC: https://gitee.com/asnakemood/eaigc
 - 短文本、翻译稿、模板化写作误报更高；跨领域使用需重新校准阈值。
 - 权重为 fp32，CPU 推理约 1.6GB 内存；批量检测请复用同一进程，不要每条请求重新加载。
 
-主仓：https://gitee.com/asnakemood/eaigc
+主仓：https://github.com/Asnakemood/eaigc（Gitee 镜像：https://gitee.com/asnakemood/eaigc）
